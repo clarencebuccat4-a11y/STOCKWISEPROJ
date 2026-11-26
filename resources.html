@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beginner tutorial for Google Sheets inventory and sales monitoring.">
+    <title>StockWise | Tutorials</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="index.html" class="logo">StockWise</a>
+
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="content.html">About</a></li>
+                <li><a href="resources.html" class="active" aria-current="page">Tutorials</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main-content">
+
+    <section class="page-banner">
+        <div class="container">
+            <h1>Google Sheets Tutorial</h1>
+            <p>
+                Follow these simple steps to create your own
+                inventory and sales tracker.
+            </p>
+        </div>
+    </section>
+
+    <!-- Tutorial Steps -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Getting Started</h2>
+                <p>Learn the basics in six easy steps.</p>
+            </div>
+
+            <div class="tutorial-list">
+
+                <article class="tutorial-item">
+                    <span class="step-number">1</span>
+
+                    <div>
+                        <h3>Open Google Sheets</h3>
+                        <p>
+                            Visit the Google Sheets website and
+                            sign in using your Google account.
+                        </p>
+
+                        <a href="https://sheets.google.com"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-link">
+                            Open Google Sheets
+                        </a>
+                    </div>
+                </article>
+
+                <article class="tutorial-item">
+                    <span class="step-number">2</span>
+
+                    <div>
+                        <h3>Create a New Spreadsheet</h3>
+                        <p>
+                            Click Blank Spreadsheet to create
+                            a new sheet. Rename your spreadsheet
+                            to "Inventory and Sales Tracker".
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tutorial-item">
+                    <span class="step-number">3</span>
+
+                    <div>
+                        <h3>Add Column Headings</h3>
+                        <p>
+                            In the first row, enter these headings
+                            from columns A to H:
+                        </p>
+
+                        <ul class="simple-list">
+                            <li>A - Product</li>
+                            <li>B - Opening Stock</li>
+                            <li>C - Added Stock</li>
+                            <li>D - Sold</li>
+                            <li>E - Remaining Stock</li>
+                            <li>F - Unit Price</li>
+                            <li>G - Total Sales</li>
+                            <li>H - Status</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="tutorial-item">
+                    <span class="step-number">4</span>
+
+                    <div>
+                        <h3>Enter Product Information</h3>
+                        <p>
+                            Starting in row 2, enter product
+                            names, starting quantities, restocked
+                            items, sold quantities, and selling prices.
+                        </p>
+
+                        <p>
+                            You can use Notebook, Ballpen, and Folder
+                            as your sample products.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="tutorial-item">
+                    <span class="step-number">5</span>
+
+                    <div>
+                        <h3>Add Spreadsheet Formulas</h3>
+                        <p>
+                            Enter these formulas in the following cells:
+                        </p>
+
+                        <div class="tutorial-formulas">
+                            <p>Cell E2 - Remaining Stock</p>
+                            <code>=B2+C2-D2</code>
+
+                            <p>Cell G2 - Sales Amount</p>
+                            <code>=D2*F2</code>
+
+                            <p>Cell H2 - Stock Warning</p>
+                            <code>=IF(E2&lt;=10,"Low Stock","OK")</code>
+                        </div>
+
+                        <p>
+                            Copy the formulas from row 2 down
+                            to the other product rows.
+                        </p>
+
+                        <p>
+                            To calculate the total sales,
+                            enter this formula in cell G5:
+                        </p>
+
+                        <div class="tutorial-formulas">
+                            <code>=SUM(G2:G4)</code>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="tutorial-item">
+                    <span class="step-number">6</span>
+
+                    <div>
+                        <h3>Check and Update Your Records</h3>
+                        <p>
+                            Review your inventory regularly.
+                            Update the Added Stock and Sold columns
+                            whenever products are received or sold.
+                        </p>
+
+                        <p>
+                            Check the Remaining Stock column
+                            to know which products need restocking.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Helpful Tips -->
+    <section class="section section-light">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Helpful Tips</h2>
+                <p>Good practices when using Google Sheets.</p>
+            </div>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <div class="card-number">01</div>
+                    <h3>Keep Data Updated</h3>
+                    <p>
+                        Enter stock and sales changes regularly
+                        to keep records accurate.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-number">02</div>
+                    <h3>Use Clear Labels</h3>
+                    <p>
+                        Organize each column using simple
+                        and understandable headings.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-number">03</div>
+                    <h3>Check Your Formulas</h3>
+                    <p>
+                        Make sure formulas use the correct
+                        cells and calculate the right values.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <div class="card-number">04</div>
+                    <h3>Protect Business Data</h3>
+                    <p>
+                        Share spreadsheets only with authorized
+                        people and give the correct access permissions.
+                    </p>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Benefits for Small Businesses</h2>
+            </div>
+
+            <div class="info-box">
+                <ul class="check-list">
+                    <li>Helps organize inventory records.</li>
+                    <li>Reduces manual calculation work.</li>
+                    <li>Makes sales information easier to review.</li>
+                    <li>Supports collaboration between authorized staff.</li>
+                    <li>Helps identify products that need restocking.</li>
+                    <li>Can be accessed online with appropriate permissions.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- References -->
+    <section class="section section-light">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>References</h2>
+                <p>Official Google resources used for this project.</p>
+            </div>
+
+            <div class="info-box">
+                <ol class="reference-list">
+                    <li>
+                        Google Docs Editors Help -
+                        <a href="https://support.google.com/docs/answer/6000292"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            How to Use Google Sheets
+                        </a>
+                    </li>
+
+                    <li>
+                        Google Docs Editors Help -
+                        <a href="https://support.google.com/docs/answer/46977"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Add Formulas and Functions
+                        </a>
+                    </li>
+
+                    <li>
+                        Google Docs Editors Help -
+                        <a href="https://support.google.com/docs/answer/9331169"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Collaborate in Sheets
+                        </a>
+                    </li>
+                </ol>
+
+                <p class="reference-note">
+                    Sample product information, tables, and illustrations
+                    were prepared for educational purposes.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AI Declaration -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>AI Usage Declaration</h2>
+            </div>
+
+            <div class="info-box">
+                <p>
+                    ChatGPT was used to assist in creating the
+                    initial HTML and CSS structure, organizing
+                    educational content, and explaining example
+                    spreadsheet formulas. Group members are
+                    responsible for reviewing and understanding
+                    the final project.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p><strong>StockWise</strong> | IT 111 Final Project</p>
+        <p>Group Members: Your Group Members Here</p>
+        <p>&copy; 2026 StockWise. Educational Project.</p>
+    </div>
+</footer>
+
+</body>
+</html>

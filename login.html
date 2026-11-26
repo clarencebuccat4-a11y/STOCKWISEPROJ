@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise | Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="login-page">
+    <div class="login-box">
+
+        <div class="login-group">G2</div>
+
+        <h1>Stock<span>Wise</span></h1>
+        <h2>Welcome Back!</h2>
+        <p>Please login to continue.</p>
+
+        <form onsubmit="login(event)">
+            <label for="username">Username</label>
+            <input type="text" id="username"
+                   placeholder="Enter username"
+                   autocomplete="username" required>
+
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+                <input type="password" id="password"
+                       placeholder="Enter password"
+                       autocomplete="current-password" required>
+
+                <button type="button" class="toggle-password"
+                        onclick="togglePassword(this)"
+                        aria-label="Show password">Show</button>
+            </div>
+
+            <button type="submit" id="loginButton">Sign In</button>
+
+            <p id="message" role="status"></p>
+        </form>
+
+        <div class="login-footer">
+            GROUP 2 · IT 111 FINAL PROJECT
+        </div>
+    </div>
+</section>
+
+<script>
+    sessionStorage.removeItem("loggedIn");
+
+    function togglePassword(button) {
+        const password = document.getElementById("password");
+        const hidden = password.type === "password";
+
+        password.type = hidden ? "text" : "password";
+        button.textContent = hidden ? "Hide" : "Show";
+        button.setAttribute("aria-label", hidden ? "Hide password" : "Show password");
+    }
+
+    function login(event) {
+        event.preventDefault();
+
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+        const button = document.getElementById("loginButton");
+        const message = document.getElementById("message");
+
+        if (button.disabled) return;
+
+        if (user === "admin" && pass === "12345") {
+            button.disabled = true;
+            button.innerHTML = '<span class="spinner"></span> Signing in...';
+
+            message.style.color = "#8dd9e5";
+            message.textContent = "Login successful!";
+
+            setTimeout(() => {
+                sessionStorage.setItem("loggedIn", "true");
+                location.replace("index.html");
+            }, 1500);
+        } else {
+            message.style.color = "#fca5a5";
+            message.textContent = "Incorrect username or password!";
+        }
+    }
+</script>
+
+</body>
+</html>

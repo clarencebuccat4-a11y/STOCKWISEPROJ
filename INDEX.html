@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockWise | Home</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body { visibility: hidden; }
+    </style>
+
+    <script>
+        function checkLogin() {
+            if (sessionStorage.getItem("loggedIn") !== "true") {
+                location.replace("login.html");
+            } else {
+                document.body.style.visibility = "visible";
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("loggedIn");
+            location.replace("login.html");
+        }
+
+        document.addEventListener("DOMContentLoaded", checkLogin);
+        window.addEventListener("pageshow", checkLogin);
+    </script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="index.html" class="logo">
+            <span class="group-logo">G2</span>
+            StockWise
+        </a>
+        <nav aria-label="Main navigation">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="content.html">About</a></li>
+                <li><a href="resources.html">Tutorials</a></li>
+                <li><a href="#team">Our Team</a></li>
+                <li><a href="login.html" class="login-btn" onclick="logout(); return false;">Logout</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="tag">IT 111 Final Project</span>
+                <h1>Google Sheets for <span>Inventory and Sales Monitoring</span></h1>
+                <p>Learn how Google Sheets helps businesses organize products, monitor stocks, and track sales.</p>
+                <a href="content.html" class="btn">Learn More</a>
+            </div>
+
+            <figure class="sheet-preview">
+                <div class="preview-header">
+                    <span class="preview-icon">S</span>
+                    <div>
+                        <strong>Inventory Tracker</strong>
+                        <small>Sample Google Sheets layout</small>
+                    </div>
+                </div>
+                <table class="preview-table">
+                    <thead>
+                        <tr><th>Product</th><th>Stock</th><th>Sold</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Notebook</td><td>40</td><td>30</td></tr>
+                        <tr><td>Ballpen</td><td>8</td><td>42</td></tr>
+                        <tr><td>Folder</td><td>35</td><td>15</td></tr>
+                    </tbody>
+                </table>
+                <figcaption>Sample inventory illustration.</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Inventory & Sales Dashboard</h2>
+                <p>Monitor inventory and sales using Google Sheets.</p>
+            </div>
+
+            <div class="dashboard">
+                <aside class="dash-sidebar">
+                    <h2>StockWise</h2>
+                    <p>Dashboard Menu</p>
+                    <nav>
+                        <a href="#dashboard" class="dash-active">▦ Overview</a>
+                        <a href="content.html">▣ Inventory</a>
+                        <a href="content.html">▣ Sales</a>
+                        <a href="resources.html">▣ Tutorials</a>
+                        <a href="#team">♙ Our Team</a>
+                        <a href="login.html" onclick="logout(); return false;">↪ Logout</a>
+                    </nav>
+                </aside>
+
+                <div class="dash-main">
+                    <div class="dash-header">
+                        <div>
+                            <h3>Dashboard Overview</h3>
+                            <p>Inventory and Sales Summary</p>
+                        </div>
+                        <span class="dash-label">Sample Data</span>
+                    </div>
+
+                    <div class="dash-stats">
+                        <article class="dash-stat">
+                            <div class="dash-icon">📦</div>
+                            <p>Total Products</p>
+                            <h3>3</h3>
+                            <small>Products tracked</small>
+                        </article>
+                        <article class="dash-stat">
+                            <div class="dash-icon">💰</div>
+                            <p>Total Sales</p>
+                            <h3>₱1,845</h3>
+                            <small>Example sales amount</small>
+                        </article>
+                        <article class="dash-stat">
+                            <div class="dash-icon">⚠️</div>
+                            <p>Low Stock Products</p>
+                            <h3>1</h3>
+                            <small>Needs restocking</small>
+                        </article>
+                    </div>
+
+                    <div class="dash-charts">
+                        <article class="chart-card">
+                            <h3>Inventory & Sales</h3>
+                            <p>Remaining stocks and units sold</p>
+                            <div class="chart-legend">
+                                <span><i class="legend-stock"></i> Remaining</span>
+                                <span><i class="legend-sold"></i> Sold</span>
+                            </div>
+                            <figure class="bar-chart" aria-label="Notebook: 40 remaining, 30 sold. Ballpen: 8 remaining, 42 sold. Folder: 35 remaining, 15 sold.">
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar remaining notebook-rem"></div>
+                                        <div class="bar sold notebook-sold"></div>
+                                    </div>
+                                    <span>Notebook</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar remaining ballpen-rem"></div>
+                                        <div class="bar sold ballpen-sold"></div>
+                                    </div>
+                                    <span>Ballpen</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar-pair">
+                                        <div class="bar remaining folder-rem"></div>
+                                        <div class="bar sold folder-sold"></div>
+                                    </div>
+                                    <span>Folder</span>
+                                </div>
+                            </figure>
+                        </article>
+
+                        <article class="chart-card">
+                            <h3>Sales Distribution</h3>
+                            <p>Sales amount by product</p>
+                            <figure class="pie-area">
+                                <div class="pie-chart"></div>
+                                <figcaption class="pie-legend">
+                                    <span><i class="pie-blue"></i> Notebook - 57%</span>
+                                    <span><i class="pie-light"></i> Ballpen - 23%</span>
+                                    <span><i class="pie-gray"></i> Folder - 20%</span>
+                                </figcaption>
+                            </figure>
+                        </article>
+                    </div>
+
+                    <div class="dash-bottom">
+                        <article class="dash-info">
+                            <h3>Low Stock Alert</h3>
+                            <div class="dash-info-row">
+                                <span>Ballpen</span>
+                                <strong class="low-alert">8 Left</strong>
+                            </div>
+                            <p>Products with 10 or fewer units are low stock.</p>
+                        </article>
+                        <article class="dash-info">
+                            <h3>Top Selling Product</h3>
+                            <div class="dash-info-row">
+                                <span>Ballpen</span>
+                                <strong>42 Sold</strong>
+                            </div>
+                            <p>Ballpen has the highest number of units sold.</p>
+                        </article>
+                    </div>
+                    <p class="dash-disclaimer">Static dashboard using fictional data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>What is Google Sheets?</h2>
+                <p>A tool for organizing and managing information.</p>
+            </div>
+            <div class="info-box">
+                <p>Google Sheets is an online spreadsheet application used to organize data, calculate sales, and monitor inventory.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section section-light">
+        <div class="container">
+            <div class="section-heading">
+                <h2>What Can Google Sheets Do?</h2>
+                <p>Useful features for small businesses.</p>
+            </div>
+            <div class="card-grid">
+                <article class="card">
+                    <div class="card-number">01</div>
+                    <h3>Inventory Monitoring</h3>
+                    <p>Record products and monitor remaining stocks.</p>
+                </article>
+                <article class="card">
+                    <div class="card-number">02</div>
+                    <h3>Sales Tracking</h3>
+                    <p>Monitor sold products and calculate sales.</p>
+                </article>
+                <article class="card">
+                    <div class="card-number">03</div>
+                    <h3>Data Organization</h3>
+                    <p>Keep business records organized.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- OBJECTIVES -->
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Our Project Objectives</h2>
+                <p>What we want visitors to learn.</p>
+            </div>
+            <div class="info-box">
+                <ul class="check-list">
+                    <li>Understand Google Sheets.</li>
+                    <li>Create an inventory table.</li>
+                    <li>Monitor business sales.</li>
+                    <li>Learn basic spreadsheet formulas.</li>
+                    <li>Organize business information.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- GROUP MEMBERS -->
+<section class="section team-section" id="team">
+    <div class="container">
+        <div class="section-heading">
+            <span class="tag">GROUP 2</span>
+            <h2>Meet Our Team</h2>
+            <p>The people behind StockWise.</p>
+        </div>
+
+        <div class="team-grid">
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>01</span>
+                    <img src="member1.jpg" alt="MARSHALEY MAYNOPAS" onerror="this.hidden=true">
+                </div>
+                <h3>MARSHALEY M. MAYNOPAS</h3>
+                <span>Team Leader</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>02</span>
+                    <img src="member2.jpg" alt="Adrian Cabreros Ambaic" onerror="this.hidden=true">
+                </div>
+                <h3>Adrian Cabreros Ambaic</h3>
+                <span>Member</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>03</span>
+                    <img src="member3.jpg" alt="Jasmine Erica Encarguez" onerror="this.hidden=true">
+                </div>
+                <h3>Jasmine Erica Encarguez</h3>
+                <span>Member</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>04</span>
+                    <img src="member4.jpg" alt="Jbian Madalogdog" onerror="this.hidden=true">
+                </div>
+                <h3>Jbian Madalogdog</h3>
+                <span>Member</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>05</span>
+                    <img src="member5.jpg" alt="Dolito Agujestas Toralba" onerror="this.hidden=true">
+                </div>
+                <h3>Dolito Agujestas Toralba</h3>
+                <span>Member</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>06</span>
+                    <img src="member6.jpg" alt="Kyle Allen Kierth Carog" onerror="this.hidden=true">
+                </div>
+                <h3>Kyle Allen Kierth Carog</h3>
+                <span>Member</span>
+            </article>
+
+            <article class="team-card">
+                <div class="team-avatar">
+                    <span>07</span>
+                    <img src="member7.jpg" alt="Tristan Caguindangan" onerror="this.hidden=true">
+                </div>
+                <h3>Tristan Caguindangan</h3>
+                <span>Member</span>
+            </article>
+        </div>
+    </div>
+</section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Learn?</h2>
+            <p>Explore our inventory and sales examples.</p>
+            <a href="content.html" class="btn btn-white">Explore Now</a>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <p><strong>StockWise</strong> | IT 111 Final Project</p>
+        <p>Developed by Group 2</p>
+        <p>&copy; 2026 StockWise. Educational Project.</p>
+    </div>
+</footer>
+
+</body>
+</html>
